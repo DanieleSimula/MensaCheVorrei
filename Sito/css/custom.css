@@ -1,16 +1,394 @@
+/* ==========================================================
+   Mensa che vorrei - tema "baffle"
+   Ispirato ai pannelli fonoassorbenti sospesi: rettangoli
+   sfalsati e sovrapposti in toni lime / oliva / verde bosco,
+   su soffitto scuro e pareti chiare.
+   ========================================================== */
+
+:root {
+  --lime:    #c9e83c;
+  --lime-2:  #a9cb36;
+  --olive:   #86a52c;
+  --olive-2: #6a8a2a;
+  --moss:    #4d6b27;
+  --forest:  #2f5a2a;
+  --deep:    #1d4023;
+  --ceiling: #24292a;
+  --ceiling-2: #2f3536;
+  --wall:    #eff1ea;
+  --ink:     #1c2a1d;
+
+  /* Bootstrap: il "primary" diventa verde bosco */
+  --bs-primary: #2f5a2a;
+  --bs-primary-rgb: 47, 90, 42;
+  --bs-link-color: #2f5a2a;
+  --bs-link-color-rgb: 47, 90, 42;
+  --bs-link-hover-color: #1d4023;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--wall);
+  --bs-border-radius: .35rem;
+  --bs-border-radius-lg: .5rem;
+}
+
+body {
+  background-color: var(--wall);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4, h5 {
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+/* ---------- Pulsanti ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--forest);
+  --bs-btn-border-color: var(--forest);
+  --bs-btn-hover-bg: var(--deep);
+  --bs-btn-hover-border-color: var(--deep);
+  --bs-btn-active-bg: var(--deep);
+  --bs-btn-active-border-color: var(--deep);
+  --bs-btn-disabled-bg: var(--moss);
+  --bs-btn-disabled-border-color: var(--moss);
+  font-weight: 600;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--forest);
+  --bs-btn-border-color: var(--forest);
+  --bs-btn-hover-bg: var(--forest);
+  --bs-btn-hover-border-color: var(--forest);
+  --bs-btn-active-bg: var(--deep);
+  --bs-btn-active-border-color: var(--deep);
+}
+
+.btn-lime {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--deep);
+  font-weight: 700;
+}
+.btn-lime:hover {
+  background: #d6f257;
+  border-color: #d6f257;
+  color: var(--deep);
+}
+
+a.btn-dark {
+  background-color: var(--ceiling);
+}
+
+.text-primary { color: var(--forest) !important; }
+.bg-primary   { background-color: var(--forest) !important; }
+
+/* ---------- Navbar (soffitto scuro + filo lime) ---------- */
 .navbar.bg-dark,
 .navbar-dark.bg-dark,
 nav.bg-dark {
-  background-color: #1a1a2e !important;
+  background-color: var(--ceiling) !important;
+  border-bottom: 4px solid var(--lime);
 }
 
-/* Footer */
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: -.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+/* mini logo: tre pannelli sovrapposti */
+.brand-mark {
+  position: relative;
+  width: 28px;
+  height: 22px;
+  display: inline-block;
+}
+.brand-mark i {
+  position: absolute;
+  height: 7px;
+  border-radius: 1px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .4);
+}
+.brand-mark i:nth-child(1) { top: 0;    left: 4px; width: 24px; background: var(--lime); }
+.brand-mark i:nth-child(2) { top: 7.5px; left: 0;  width: 20px; background: var(--olive); }
+.brand-mark i:nth-child(3) { top: 15px; left: 7px; width: 21px; background: var(--forest); }
+
+.navbar-dark .navbar-nav .nav-link {
+  font-weight: 600;
+  padding-inline: 1rem;
+  border-radius: .25rem;
+}
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: var(--lime);
+}
+.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--deep);
+  background: var(--lime);
+}
+
+.navbar .btn-outline-light {
+  border-color: var(--lime);
+  color: var(--lime);
+  font-weight: 600;
+}
+.navbar .btn-outline-light:hover {
+  background: var(--lime);
+  color: var(--deep);
+}
+
+.offcanvas.bg-dark {
+  background-color: var(--ceiling) !important;
+}
+
+/* ---------- Footer ---------- */
 footer.bg-dark,
 .footer.bg-dark,
 div.bg-dark {
-  background-color: #1a1a2e !important;
+  background-color: var(--ceiling) !important;
 }
 
-a.btn-dark{
-  background-color: #1a1a2e;
+footer.bg-dark {
+  border-top: 4px solid var(--lime);
+}
+footer h5 {
+  color: var(--lime);
+}
+footer p {
+  color: #cfd6c8;
+}
+footer hr {
+  opacity: .15;
+}
+
+/* ==========================================================
+   BAFFLES: pannelli sospesi sfalsati (componente decorativo)
+   Markup generato da component/baffles.php
+   ========================================================== */
+.baffles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 46px),
+    linear-gradient(180deg, #1b1f20 0%, var(--ceiling) 100%);
+}
+
+.baffle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  background: var(--c);
+  border-radius: 2px;
+  /* bordo superiore chiaro + ombra sotto, come i pannelli veri */
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .22),
+    inset 0 -3px 6px rgba(0, 0, 0, .12),
+    0 7px 14px rgba(0, 0, 0, .45);
+}
+
+/* tubo luminoso che attraversa i pannelli */
+.baffles-light {
+  position: absolute;
+  left: 8%;
+  top: -10%;
+  width: 7px;
+  height: 130%;
+  transform: rotate(-24deg);
+  transform-origin: top left;
+  background: #fffbe0;
+  box-shadow: 0 0 26px 8px rgba(255, 248, 200, .55);
+  opacity: .9;
+  z-index: 0;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: 4rem 0;
+  overflow: hidden;
+  color: #fff;
+}
+
+.hero-panel {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  background: var(--lime);
+  color: var(--deep);
+  padding: 2.5rem 2.5rem 2.25rem;
+  border-radius: 3px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .4), 0 18px 40px rgba(0, 0, 0, .5);
+}
+.hero-panel .kicker {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: .75rem;
+}
+.hero-panel h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.02;
+  padding-top: 0;
+  margin-bottom: 1rem;
+}
+.hero-panel p {
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+.hero-panel .btn-primary {
+  --bs-btn-bg: var(--deep);
+  --bs-btn-border-color: var(--deep);
+  --bs-btn-hover-bg: var(--ceiling);
+  --bs-btn-hover-border-color: var(--ceiling);
+}
+.hero-panel .btn-outline-dark {
+  --bs-btn-color: var(--deep);
+  --bs-btn-border-color: var(--deep);
+  --bs-btn-hover-bg: var(--deep);
+  --bs-btn-hover-border-color: var(--deep);
+  font-weight: 600;
+}
+
+/* header compatto per le pagine interne */
+.page-hero {
+  position: relative;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+.page-hero .container,
+.page-hero .container-fluid {
+  position: relative;
+  z-index: 2;
+}
+.page-hero h1 {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--deep);
+  padding: .6rem 1.4rem;
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .5);
+}
+
+/* Bootstrap: l'header di contatti usa ancora bg-primary + text-white */
+.page-hero.bg-primary { background-color: var(--ceiling) !important; }
+
+/* ---------- Titolo di sezione ---------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.section-title h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 8px;
+  border-radius: 1px;
+  background:
+    linear-gradient(90deg, var(--lime) 0 30%, var(--olive) 30% 60%, var(--forest) 60% 100%);
+}
+
+/* ---------- Card ("pannelli") ---------- */
+.card {
+  border: 0;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(28, 42, 29, .08);
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(28, 42, 29, .22);
+}
+
+/* barra colorata in alto, a rotazione come i pannelli */
+.news-card::before {
+  content: "";
+  display: block;
+  height: 8px;
+  background: var(--lime);
+}
+.col:nth-child(3n+2) .news-card::before { background: var(--olive); }
+.col:nth-child(3n)   .news-card::before { background: var(--forest); }
+
+.card-title { font-weight: 800; }
+.card-footer {
+  background: transparent;
+  border-top: 1px solid rgba(28, 42, 29, .08);
+  font-size: .85rem;
+}
+
+/* card scure (contatti) */
+.card.bg-dark {
+  background-color: var(--forest) !important;
+  border-top: 8px solid var(--lime);
+}
+
+/* ---------- Menu: pranzo = lime, cena = verde bosco ---------- */
+#colonnaPranzo,
+#colonnaCena {
+  border: 0 !important;
+  border-radius: 3px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .25), 0 14px 30px rgba(28, 42, 29, .25) !important;
+}
+#colonnaPranzo { background: var(--lime); color: var(--deep); }
+#colonnaCena   { background: var(--forest); color: #fff; }
+#colonnaPranzo h1,
+#colonnaCena h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  padding-top: 0;
+  margin-bottom: 1.5rem;
+}
+#colonnaPranzo .card,
+#colonnaCena .card {
+  color: var(--ink);
+}
+
+/* ---------- Form / alert ---------- */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--olive);
+  box-shadow: 0 0 0 .25rem rgba(134, 165, 44, .3);
+}
+.form-check-input:checked {
+  background-color: var(--forest);
+  border-color: var(--forest);
+}
+
+.alert-info {
+  --bs-alert-color: var(--deep);
+  --bs-alert-bg: #e3efb9;
+  --bs-alert-border-color: var(--lime-2);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767.98px) {
+  .hero { min-height: 480px; padding: 2.5rem 0; }
+  .hero-panel { padding: 1.75rem 1.5rem; }
+  .baffles-light { left: 70%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover { transition: none; transform: none; }
 }

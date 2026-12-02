@@ -17,11 +17,10 @@
     include 'component/navbar.php';
     ?>
 
-    <div class="p-5 mb-4 bg-primary">
-        <div class="p-5 mb-4 rounded-3">
-            <div class="container-fluid py-5">
-                <h1 class="display-5 fw-bold text-white">I nostri contatti:</h1>
-            </div>
+    <div class="page-hero mb-5">
+        <?php $bafflesCount = 9; $bafflesSeed = 21; include 'component/baffles.php'; ?>
+        <div class="container">
+            <h1>I nostri contatti</h1>
         </div>
     </div>
 

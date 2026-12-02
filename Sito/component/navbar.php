@@ -16,7 +16,7 @@ if (!isset($_SESSION['nomeUtente'])) {
 ?>
 <nav class="navbar  navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="index.php">Mensa che vorrei</a>
+        <a class="navbar-brand" href="index.php"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Mensa che vorrei</a>
 
         <!-- Contenitore per toggler per mobile -->
         <div class="d-flex align-items-center d-lg-none">

@@ -7,26 +7,6 @@
 
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/custom.css" rel="stylesheet">
-  <style>
-    .carousel-inner {
-      height: 500px;
-    }
-
-    .carousel-item img {
-      height: 500px;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .card {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-    }
-  </style>
 </head>
 
 
@@ -50,20 +30,26 @@
 
 
 
-  <div id="carouselTimer" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
-    <div class="carousel-inner">
-      <div class="carousel-item active">
-        <img src="risorse\cibo.jpg" class="d-block w-100" alt="...">
-      </div>
-      <div class="carousel-item">
-        <img src="risorse\servizio.jpg" class="d-block w-100" alt="...">
-      </div>
-      <div class="carousel-item">
-        <img src="risorse\tavoli.png" class="d-block w-100" alt="...">
+  <header class="hero">
+    <?php $bafflesCount = 18; $bafflesSeed = 7; include 'component/baffles.php'; ?>
+    <div class="container">
+      <div class="hero-panel">
+        <span class="kicker">Mensa universitaria</span>
+        <h1>Il pranzo, senza la fila.</h1>
+        <p>Consulta il menù del giorno, controlla i tuoi pasti e acquistali online prima di arrivare.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="menu.php" class="btn btn-primary btn-lg">Vedi il menù</a>
+          <a href="contact.php" class="btn btn-outline-dark btn-lg">Dove siamo</a>
+        </div>
       </div>
     </div>
-  </div>
+  </header>
+
   <div class="container my-5">
+    <div class="section-title">
+      <h2>Ultime notizie</h2>
+    </div>
+
 
     <?php if (empty($notizie)): ?>
       <div class="alert alert-info text-center">
@@ -76,7 +62,7 @@
 
         <?php foreach ($notizie as $notizia): ?>
           <div class="col">
-            <div class="card h-100">
+            <div class="card news-card h-100">
 
               <?php if ($notizia['immagine']): ?>
                 <img src="<?= $notizia['immagine'] ?> " class="card-img-top" alt="">
@@ -104,7 +90,6 @@
     <?php endif; ?>
 
 
-  </div>
   </div>
 
   <?php
